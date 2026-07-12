@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photoelectric Effect Masterclass</title>
+    <!-- Tailwind CSS for modern responsive interfaces -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax configuration for rendering equations beautifully -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .canvas-container {
+            position: relative;
+            background: #020617;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.7);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1e293b;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #6366f1;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #818cf8;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <header class="bg-slate-950 text-white py-16 px-6 border-b border-indigo-950/60 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-950/30 via-slate-950/80 to-slate-950 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-violet-300 leading-tight">
+                The Photoelectric Effect
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Photons &amp; Quantization</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Work Function (\(\Phi\))</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Applied Retarding Voltage</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/40 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Millikan's Constant Validation</span>
+            </div>
+            
+            <div class="bg-indigo-950/20 p-6 rounded-2xl border border-indigo-900/30 backdrop-blur-md">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-1">IB / AQA / OCR / EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300 font-sans">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1.5 text-slate-300 text-sm">
+                    <li>Describe the experimental evidence for the photoelectric effect using gold-leaf electroscopes.</li>
+                    <li>Explain the concepts of threshold frequency (\(f_0\)), photon energy quantization, and work function (\(\Phi\)).</li>
+                    <li>State Einstein's photoelectric equation and explain the maximum kinetic energy of photoelectrons.</li>
+                    <li>Verify Planck's constant through virtual experimental laser frequency sweeps and graphical regression fits.</li>
+                    <li>Solve complex photoelectric and stopping potential equations using graphical analysis and Millikan-style experimental parameters.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Core Definitions Dashboard -->
+        <section class="bg-gradient-to-br from-indigo-950/20 to-slate-900/30 p-6 rounded-3xl border border-indigo-950/60 shadow-lg">
+            <h2 class="text-lg font-bold text-indigo-300 mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                Core Definitions &amp; Physics Nomenclature
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Definition 1 -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-indigo-950/40 hover:border-indigo-900/80 transition-colors">
+                    <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest block mb-1">Nomenclature 01</span>
+                    <h3 class="font-bold text-slate-200 text-sm mb-1.5">Photoelectron</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        An electron that is liberated or emitted from the surface of a material (typically a metal) as a result of absorbing energy from incident electromagnetic radiation (photons).
+                    </p>
+                </div>
+                <!-- Definition 2 -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-indigo-950/40 hover:border-indigo-900/80 transition-colors">
+                    <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest block mb-1">Nomenclature 02</span>
+                    <h3 class="font-bold text-slate-200 text-sm mb-1.5">Threshold Frequency (\(f_0\))</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        The minimum frequency of incident electromagnetic radiation required to release a conduction electron from the surface of a metal. Below this frequency, no emission occurs regardless of intensity.
+                    </p>
+                </div>
+                <!-- Definition 3 -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-indigo-950/40 hover:border-indigo-900/80 transition-colors">
+                    <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest block mb-1">Nomenclature 03</span>
+                    <h3 class="font-bold text-slate-200 text-sm mb-1.5">Work Function (\(\Phi\))</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        The minimum energy required to liberate a single conduction electron from the influence of the positive lattice ions at the surface of a metal. Related to threshold frequency by \(\Phi = hf_0\).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">1. Nature of Science: Probability &amp; Quantum Superposition</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Much of quantum mechanics depends on probability, which fundamentally challenges our classical concepts of deterministic mechanics. This raises the critical philosophical issue of uncertainty—the notion that a subatomic entity does not possess definite properties until they are actively measured.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Albert Einstein, who catalyzed the quantum revolution with his explanation of the photoelectric effect, remained deeply unconvinced about these probabilistic interpretations of matter. Expressing his discomfort with the Copenhagen interpretation, he famously stated that he did not **"believe God plays dice with the universe."**
+            </p>
+
+            <!-- Schrödinger's Cat Interactive Vector Box -->
+            <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 space-y-4">
+                <div>
+                    <h3 class="font-bold text-base text-indigo-300 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        Schrödinger's Cat: The Probability Sandbox
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1">Click the box below to observe or collapse the state of the system.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-indigo-950/60 flex flex-col items-center justify-center min-h-[220px]">
+                        <!-- Interactive Superposition Vector Box -->
+                        <div id="schrodinger-box" onclick="toggleSchrodingerBox()" class="cursor-pointer transition-transform duration-300 hover:scale-105 flex flex-col items-center">
+                            <svg class="w-40 h-40" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Box Base Structure -->
+                                <rect x="30" y="70" width="140" height="110" rx="10" stroke="#818cf8" stroke-width="3" fill="#1e1b4b" fill-opacity="0.4" />
+                                <!-- Lid of Box -->
+                                <path id="box-lid" d="M30,70 L100,20 L170,70 Z" stroke="#818cf8" stroke-width="3" fill="#312e81" />
+                                
+                                <!-- State Indicators inside glass panel -->
+                                <g id="cat-state-dead" class="opacity-0 transition-opacity duration-300">
+                                    <circle cx="100" cy="125" r="25" fill="#f43f5e" fill-opacity="0.2" stroke="#f43f5e" stroke-width="2"/>
+                                    <!-- Dead Cat eyes -->
+                                    <path d="M90,120 L96,126 M96,120 L90,126" stroke="#f43f5e" stroke-width="2"/>
+                                    <path d="M104,120 L110,126 M110,120 L104,126" stroke="#f43f5e" stroke-width="2"/>
+                                    <path d="M93,135 Q100,129 107,135" stroke="#f43f5e" stroke-width="2" fill="none"/>
+                                </g>
+
+                                <g id="cat-state-alive" class="opacity-0 transition-opacity duration-300">
+                                    <circle cx="100" cy="125" r="25" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+                                    <!-- Alive Cat eyes -->
+                                    <circle cx="92" cy="122" r="3" fill="#10b981"/>
+                                    <circle cx="108" cy="122" r="3" fill="#10b981"/>
+                                    <!-- Smile -->
+                                    <path d="M93,130 Q100,137 107,130" stroke="#10b981" stroke-width="2" fill="none"/>
+                                    <!-- Ears -->
+                                    <polygon points="78,105 85,90 92,102" fill="#10b981"/>
+                                    <polygon points="122,105 115,90 108,102" fill="#10b981"/>
+                                </g>
+
+                                <g id="cat-state-superposition">
+                                    <!-- Rotating wave function representing probability -->
+                                    <circle cx="100" cy="125" r="30" stroke="#e0f2fe" stroke-width="1.5" stroke-dasharray="4 4" class="animate-spin" style="transform-origin: 100px 125px; animation-duration: 8s;"/>
+                                    <text x="100" y="129" fill="#38bdf8" font-family="monospace" font-size="16" text-anchor="middle">?</text>
+                                    <text x="100" y="152" fill="#38bdf8" font-family="monospace" font-size="8" text-anchor="middle">|ψ⟩ = α|🐱⟩ + β|💀⟩</text>
+                                </g>
+                            </svg>
+                            <span id="schrodinger-btn-text" class="text-xs bg-indigo-950 border border-indigo-900 text-indigo-300 px-3 py-1 rounded-full mt-2 font-mono">Open Observer Box</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest block">Philosophical Context</span>
+                        <h4 class="font-bold text-slate-200 text-sm">"That man better be alive when I get out; I'm hungry!"</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Erwin Schrödinger designed this famous thought experiment to highlight the apparent absurdity of the Copenhagen interpretation when scaled to macroscopic objects. 
+                        </p>
+                        <div id="schrodinger-terminal" class="bg-slate-950 border border-indigo-950/60 p-3 rounded-xl font-mono text-[10px] space-y-1 text-slate-400">
+                            <div>System status: <span id="val-sch-status" class="text-sky-400 font-bold">Unobserved Superposition</span></div>
+                            <div class="border-t border-indigo-950/40 pt-1 mt-1">
+                                <span class="text-indigo-400">Wavefunction state:</span> 
+                                <p id="val-sch-math" class="text-[9px] mt-0.5">The system is in a linear combination of mutually exclusive eigenstates until a macroscopic measurement collapses it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">2. Blackbody Radiation &amp; The UV Catastrophe</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Classical electromagnetism predicted that the power emitted by a blackbody is proportional to the square of the frequency (the **Rayleigh-Jeans Law**). However, this classical prediction meant that at shorter ultraviolet wavelengths, the output energy would spiral toward infinity—violating the law of conservation of energy. This total divergence was known as the **Ultraviolet Catastrophe**.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                **Max Planck** solved this fundamental crisis by introducing a revolutionary concept: electromagnetic energy is not emitted continuously, but in discrete packet structures called quanta, where:
+                $$\text{Planck Relationship: } E = hf = \frac{hc}{\lambda}$$
+                Einstein expanded this quantization model to prove that electromagnetic waves themselves consist of localized packets of energy called **photons**.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Live Blackbody / UV Catastrophe Graph -->
+                <div class="canvas-container h-[280px] lg:col-span-8">
+                    <canvas id="canvas-blackbody" class="w-full h-full block"></canvas>
+                </div>
+                
+                <div class="bg-slate-900/40 p-5 rounded-2xl border border-indigo-950 flex flex-col justify-between lg:col-span-4 text-xs gap-3">
+                    <div>
+                        <span class="text-indigo-200 font-bold block text-sm border-b border-indigo-950/60 pb-1.5 font-sans">Blackbody Thermometer</span>
+                        <p class="text-[10px] text-slate-400 mt-1">Drag the temperature slider below to see the divergence of classical wave theory (dashed line) versus quantized reality (solid curve) using mathematically exact formulations.</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-slate-400 font-semibold flex justify-between text-[10px]">
+                            <span>Temperature (T):</span>
+                            <span id="lbl-bb-temp" class="text-indigo-400 font-bold">5000 K</span>
+                        </label>
+                        <input type="range" id="slider-bb-temp" min="3000" max="6500" step="100" value="5000" class="w-full" oninput="drawBlackbodyCurve()">
+                    </div>
+
+                    <div class="text-[10px] bg-indigo-950/10 p-3 rounded-xl border border-indigo-950/40 text-slate-400 space-y-1 leading-relaxed">
+                        <span class="font-bold text-indigo-300">The Quantized Shift:</span>
+                        <p>
+                            Notice how Planck's quantized curve bends back downward in the UV range (shorter wavelengths), preserving the first law of thermodynamics!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">3. Experimental Proof: The Gold-Leaf Electroscope</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                The wave theory of light could not explain why low-intensity UV radiation immediately releases electrons from a clean metal plate, while intense visible light fails to do so even over long exposure times. This direct evidence is elegantly demonstrated using a **Gold-Leaf Electroscope**.
+            </p>
+
+            <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 space-y-6">
+                <div>
+                    <h3 class="font-bold text-base text-indigo-300 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Interactive Gold-Leaf Electroscope Demonstration
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1">Configure your radiation source and plate polarity to witness physical photoelectron emission and state changes.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Vector Electroscope -->
+                    <div class="lg:col-span-6 bg-slate-950 p-4 rounded-2xl border border-indigo-950/60 flex items-center justify-center min-h-[300px]">
+                        <svg id="electroscope-svg" class="w-full h-auto max-h-[280px]" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Glass Box Container -->
+                            <rect x="70" y="90" width="160" height="180" rx="10" stroke="#475569" stroke-width="2" fill="#0f172a" fill-opacity="0.4"/>
+                            
+                            <!-- Incoming Light Beam (visualizer) -->
+                            <polygon id="el-light-beam" points="10,20 150,60 150,75 10,75" fill="rgba(244, 63, 94, 0)" />
+                            <!-- Light Source Torch -->
+                            <path d="M10,20 L30,10 L40,40 L15,50 Z" stroke="#64748b" stroke-width="2" fill="#334155"/>
+                            <text x="25" y="42" fill="#94a3b8" font-family="monospace" font-size="7" transform="rotate(30 25 42)">LIGHT</text>
+
+                            <!-- Zinc Plate at the top -->
+                            <rect id="el-zinc" x="110" y="60" width="80" height="15" rx="2" stroke="#cbd5e1" stroke-width="2" fill="#64748b"/>
+                            <text x="150" y="70" fill="#f8fafc" font-family="monospace" font-weight="bold" font-size="7" text-anchor="middle">ZINC PLATE</text>
+
+                            <!-- Glass Sheet Filter (Movable overlay) -->
+                            <g id="el-glass-overlay" class="opacity-0" style="transition: opacity 0.3s ease;">
+                                <rect x="80" y="45" width="140" height="6" fill="#38bdf8" fill-opacity="0.6" stroke="#0ea5e9" stroke-width="1" rx="1"/>
+                                <text x="150" y="40" fill="#38bdf8" font-family="monospace" font-size="6" text-anchor="middle">GLASS SHEET (UV FILTER)</text>
+                            </g>
+
+                            <!-- Conducting Rod -->
+                            <line x1="150" y1="75" x2="150" y2="230" stroke="#e2e8f0" stroke-width="4"/>
+                            
+                            <!-- Static Metal Plate inside case -->
+                            <line x1="150" y1="130" x2="150" y2="220" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round"/>
+                            
+                            <!-- Deflecting Gold Leaf -->
+                            <line id="el-gold-leaf" x1="150" y1="130" x2="150" y2="220" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" style="transform-origin: 150px 130px; transition: transform 0.2s ease;"/>
+
+                            <!-- Floating electrons being ejected (animated via JS) -->
+                            <g id="el-electrons"></g>
+
+                            <!-- Active Charge Indicators on Plate and Leaf -->
+                            <g id="el-charge-signs" fill="#ef4444" font-family="monospace" font-weight="bold" font-size="10" text-anchor="middle">
+                                <!-- Populated dynamically by javascript -->
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Electroscope controls -->
+                    <div class="lg:col-span-6 bg-slate-900/60 p-5 rounded-2xl border border-indigo-950 flex flex-col justify-between text-xs gap-3">
+                        <div class="space-y-3">
+                            <span class="text-indigo-300 font-bold block text-sm border-b border-indigo-950/60 pb-1.5 font-sans">Control Center</span>
+                            
+                            <!-- 1. Wavelength / Radiation Type -->
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1">Radiation Source:</label>
+                                <select id="select-el-light" onchange="updateElectroscope()" class="w-full bg-slate-950 border border-indigo-950 rounded-lg p-1.5 outline-none text-indigo-300 font-mono">
+                                    <option value="uv" selected>Ultraviolet (UV) [High f, High Photon E]</option>
+                                    <option value="blue">Blue Light [Medium f, Medium Photon E]</option>
+                                    <option value="red">Red Light [Low f, Low Photon E]</option>
+                                    <option value="ir">Infrared (IR) [Very Low f, Thermal]</option>
+                                </select>
+                            </div>
+
+                            <!-- 2. Zinc Charge Level -->
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1">Zinc Initial Charge Status:</label>
+                                <select id="select-el-charge" onchange="resetElectroscope()" class="w-full bg-slate-950 border border-indigo-950 rounded-lg p-1.5 outline-none text-indigo-300 font-mono">
+                                    <option value="negative" selected>Negatively Charged (Excess Electrons)</option>
+                                    <option value="positive">Positively Charged (Electron Deficit)</option>
+                                    <option value="neutral">Neutral (Balanced Charges)</option>
+                                </select>
+                            </div>
+
+                            <!-- 3. Glass Shield Checkbox -->
+                            <div class="flex items-center gap-2 pt-1">
+                                <input type="checkbox" id="check-el-glass" onchange="updateElectroscope()" class="accent-indigo-600 rounded">
+                                <label for="check-el-glass" class="text-slate-300 font-semibold cursor-pointer">Place glass sheet filter (Blocks UV radiation)</label>
+                            </div>
+                        </div>
+
+                        <!-- Real-time dynamic results readout card -->
+                        <div id="electroscope-hud" class="bg-slate-950 border border-indigo-950 p-4 rounded-xl space-y-1 font-mono text-[10px] leading-relaxed text-slate-300">
+                            <span class="text-emerald-400 font-bold font-sans block text-xs">Observation Log</span>
+                            <p id="electroscope-log-text">The electroscope is negatively charged. The gold leaf is fully diverged due to mutual electrostatic repulsion.</p>
+                        </div>
+
+                        <button onclick="dischargeElectroscopeManual()" class="w-full bg-indigo-950 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 font-bold py-2 rounded-lg transition-colors font-mono">Touch Plate to Discharge (Reset)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: 3.5 Photoelectric Dynamics: Frequency vs. Intensity -->
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">3.5 Photoelectric Dynamics: Frequency vs. Intensity</h2>
+            </div>
+            
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                To understand the quantum mechanics behind the photoelectric effect, we must examine how the physical properties of the incident radiation—namely its <strong>frequency</strong> and its <strong>intensity</strong>—control the behavior of the emitted electrons. Classical wave theory failed precisely because it could not reconcile these relationships.
+            </p>
+
+            <!-- Core Conditions Dashboard -->
+            <div class="bg-indigo-950/20 border border-indigo-900/40 p-5 rounded-2xl space-y-4 backdrop-blur-sm">
+                <h3 class="font-bold text-sm text-indigo-300 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    The Three Non-Negotiable Conditions for Emission
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-[11px] text-slate-300 leading-relaxed">
+                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-indigo-950/40">
+                        <span class="text-indigo-400 font-bold block mb-1">1. The Energy Condition</span>
+                        Each incident photon must carry a discrete quantum of energy ($E = hf$) that is equal to or greater than the work function ($\Phi$) of the metal surface:
+                        <div class="text-center text-xs text-amber-400 font-bold mt-2">\(hf \ge \Phi\)</div>
+                    </div>
+                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-indigo-950/40">
+                        <span class="text-indigo-400 font-bold block mb-1">2. The Frequency Condition</span>
+                        The frequency of the incident radiation must meet or exceed the characteristic threshold frequency ($f_0$) of the target metal:
+                        <div class="text-center text-xs text-amber-400 font-bold mt-2">\(f \ge f_0\)</div>
+                    </div>
+                    <div class="bg-slate-950/60 p-3.5 rounded-xl border border-indigo-950/40">
+                        <span class="text-indigo-400 font-bold block mb-1">3. The 1-to-1 Particle Collision</span>
+                        The interaction is an instantaneous collision between exactly <strong>one photon and one electron</strong>. Energy cannot be pooled or shared over time.
+                        <div class="text-center text-xs text-emerald-400 font-bold mt-2">No Continuous Wave Build-up</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frequency vs Intensity Comparison Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Column 1: Frequency -->
+                <div class="bg-slate-900/40 p-5 rounded-2xl border border-indigo-950/60 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm mb-2 border-b border-indigo-950 pb-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                            <span>Radiation Frequency (\(f\)): The Energy Regulator</span>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Frequency dictates the <strong>energy payload</strong> of each individual wave-packet (photon) hitting the metal surface according to Planck's relation: \(E = hf\).
+                        </p>
+                        <ul class="list-disc ml-5 mt-3 space-y-2 text-xs text-slate-300">
+                            <li><strong>Controls Electron Velocity:</strong> If emission conditions are met, any energy remaining from the incoming photon becomes the kinetic energy of the electron. Hence, increasing the frequency directly increases the maximum kinetic energy (\(E_{\max}\)) and velocity (\(v_{\max}\)) of the escaping photoelectrons.</li>
+                            <li><strong>The Hard Limit:</strong> If the frequency is below the threshold (\(f < f_0\)), emission is completely impossible, even if you illuminate the surface for days with high-intensity light.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-indigo-950/15 border border-indigo-950/50 p-3 rounded-xl text-[10px] text-indigo-300 font-mono mt-4">
+                        Mathematical proof: <br>
+                        \(E_{\max} = hf - \Phi\) <br>
+                        Increasing \(f\) linearly scales up \(E_{\max}\).
+                    </div>
+                </div>
+
+                <!-- Column 2: Intensity -->
+                <div class="bg-slate-900/40 p-5 rounded-2xl border border-indigo-950/60 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm mb-2 border-b border-indigo-950 pb-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span>Radiation Intensity (\(I\)): The Quantity Regulator</span>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            For monochromatic light of a constant frequency, intensity dictates the <strong>number of photons</strong> striking the metal plate per second.
+                        </p>
+                        <ul class="list-disc ml-5 mt-3 space-y-2 text-xs text-slate-300">
+                            <li><strong>Controls Photoelectric Current:</strong> Because of the 1-to-1 interaction rule, doubling the intensity of the source doubles the rate of incident photons. This exactly doubles the number of photoelectrons emitted per second, directly increasing the measured current.</li>
+                            <li><strong>Invariance of Kinetic Energy:</strong> Increasing the intensity delivers more photons, but does <strong>not</strong> change the energy of any single photon. Therefore, the maximum kinetic energy and stopping potential of the emitted electrons remain completely unchanged.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-950/15 border border-emerald-950/50 p-3 rounded-xl text-[10px] text-emerald-300 font-mono mt-4">
+                        Mathematical proof: <br>
+                        \(I = N_{\text{photons}} \times hf \propto N_{\text{photons}}\) <br>
+                        Increasing \(I\) increases \(Current \propto N_{\text{electrons}}\).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Immediate Action Note -->
+            <div class="bg-slate-950 border border-indigo-950/60 p-4 rounded-xl font-mono text-[11px] text-slate-400 leading-relaxed">
+                <span class="text-amber-500 font-bold">Why is the emission instantaneous?</span> 
+                Unlike water waves gently rocking a ship, light behaves like a stream of hard particles. The electron does not absorb energy continuously over time; it either absorbs a whole photon and is thrown out of the metal immediately (within nanoseconds), or it absorbs nothing. This absence of a "warming-up delay" was the ultimate proof of the quantized nature of light.
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">4. Millikan's Experiment &amp; Stopping Potential</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                In 1916, American physicist Robert Millikan designed an elegant experiment using a vacuum phototube to test Einstein's photoelectric equation. By making the anode target negative relative to the cathode emitter, emitted photoelectrons can be repelled.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                The minimum reverse voltage necessary to drop the measured photoelectric current to exactly zero is defined as the **Stopping Potential (\(V_s\))**. At this exact balance point, the maximum kinetic energy of the emitted electrons is converted completely into electric potential energy:
+                $$E_{\max} = eV_s$$
+            </p>
+
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                        <h3 class="font-bold text-lg text-indigo-300 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Interactive Vacuum Phototube Sandbox
+                        </h3>
+                        <p class="text-xs text-slate-400">Vary the light properties and reverse stopping potential to study photoelectron mechanics and live I-V curves.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Photoelectric Cell Live Canvas -->
+                    <div class="canvas-container h-[260px] lg:col-span-8">
+                        <canvas id="canvas-photocell" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-indigo-950 flex flex-col justify-between lg:col-span-4 text-xs gap-3">
+                        <span class="text-indigo-200 font-bold block text-sm border-b border-indigo-950/60 pb-1">Phototube Core Controls</span>
+
+                        <!-- Controls mapping back to the complex variables -->
+                        <div class="space-y-3">
+                            <!-- 1. Wavelength slider -->
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                                    <span>Wavelength (\(\lambda\)):</span>
+                                    <span id="lbl-cell-wave" class="text-indigo-400 font-bold font-mono">420 nm</span>
+                                </label>
+                                <input type="range" id="slider-cell-wave" min="200" max="750" value="420" class="w-full" oninput="updatePhototubeParams()">
+                            </div>
+
+                            <!-- 2. Intensity slider -->
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                                    <span>Light Intensity:</span>
+                                    <span id="lbl-cell-intensity" class="text-indigo-400 font-bold font-mono">100%</span>
+                                </label>
+                                <input type="range" id="slider-cell-intensity" min="0" max="150" value="100" class="w-full" oninput="updatePhototubeParams()">
+                            </div>
+
+                            <!-- 3. Reverse Potential -->
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                                    <span>Anode Reverse Voltage (\(V_s\)):</span>
+                                    <span id="lbl-cell-voltage" class="text-rose-400 font-bold font-mono">0.00 V</span>
+                                </label>
+                                <input type="range" id="slider-cell-voltage" min="0" max="2.5" step="0.01" value="0" class="w-full" oninput="updatePhototubeParams()">
+                            </div>
+                        </div>
+
+                        <!-- Mini Output HUD -->
+                        <div id="hud-photocell" class="bg-slate-950 border border-indigo-950/60 p-2.5 rounded-xl space-y-1 font-mono text-[10px] text-slate-400">
+                            <div class="flex justify-between"><span>Max Photoelectron KE:</span> <span id="val-cell-ke" class="text-amber-400 font-bold">1.34 eV</span></div>
+                            <div class="flex justify-between"><span>Measured Current:</span> <span id="val-cell-current" class="text-emerald-400 font-bold">12.5 pA</span></div>
+                            <div class="flex justify-between"><span>Electrons Reaching Anode:</span> <span id="val-cell-state" class="text-indigo-400 font-bold">100%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">5. Virtual Lab: Measuring Planck's Constant</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                In physical experiments, Planck's constant is measured by illuminating a clean cathode surface with monochromatic laser lights of varying frequencies. By adjusting the halting voltage until the current drop completes, the exact stopping potential \(V_s\) is measured for each frequency.
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                The system can plot the **stopping potential (\(V_s\))** on the y-axis against the **frequency (\(f\))** on the x-axis. This produces a **positive gradient (\(h/e\))** and a **negative vertical y-intercept** equal to negative work function (\(-\Phi/e\)). Run a sweep, log points, and examine the dynamic positive-slope linear fit.
+            </p>
+
+            <div class="bg-slate-900/40 p-6 rounded-3xl border border-indigo-950 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                    <div>
+                        <h3 class="font-bold text-base text-indigo-300 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-ping"></span>
+                            Multi-Laser Constant Fitting Workbench (Negative Gradient Plot)
+                        </h3>
+                        <p class="text-xs text-slate-400">Select target metals, trigger laser beams, log stopping voltages, and observe the live regression fit.</p>
+                    </div>
+                    <!-- Controls for Experimental Realism -->
+                    <div class="flex items-center gap-4 bg-slate-950 px-3 py-1.5 rounded-xl border border-indigo-950 text-xs">
+                        <span class="text-[10px] uppercase font-mono tracking-wider text-slate-400">Experimental Error:</span>
+                        <div class="flex gap-2">
+                            <button onclick="setLabNoise(false)" id="btn-noise-off" class="px-2 py-0.5 rounded font-bold transition-all bg-indigo-600 text-white">None</button>
+                            <button onclick="setLabNoise(true)" id="btn-noise-on" class="px-2 py-0.5 rounded font-bold transition-all bg-slate-900 text-slate-400 border border-slate-800">Realistic (Noise)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Laser Chamber Visualization Panel -->
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950 p-4 rounded-2xl border border-indigo-950/60 min-h-[350px]">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block border-b border-indigo-950 pb-1.5 mb-2">Emission Chamber &amp; Voltage Sweeper</span>
+                        
+                        <div class="relative w-full h-[180px] bg-slate-900/40 rounded-xl overflow-hidden border border-indigo-950/30">
+                            <canvas id="canvas-planck-lab" class="w-full h-full block"></canvas>
+                        </div>
+
+                        <!-- Metal & Laser Selectors -->
+                        <div class="space-y-3 mt-3">
+                            <div>
+                                <label class="block text-slate-400 text-[10px] font-mono uppercase mb-1">Cathode Material:</label>
+                                <select id="select-lab-metal" onchange="changeLabMetal()" class="w-full bg-slate-900 border border-indigo-950 rounded-lg p-1.5 outline-none text-indigo-300 font-mono text-xs">
+                                    <option value="cesium" selected>Cesium (Φ = 2.14 eV)</option>
+                                    <option value="potassium">Potassium (Φ = 2.29 eV)</option>
+                                    <option value="sodium">Sodium (Φ = 2.36 eV)</option>
+                                    <option value="calcium">Calcium (Φ = 2.90 eV)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-slate-400 text-[10px] font-mono uppercase mb-1.5">Monochromatic Light Source:</label>
+                                <div class="grid grid-cols-4 gap-1">
+                                    <button onclick="setLabLaser(650)" id="laser-btn-650" class="py-1 rounded font-bold font-mono text-[9px] border bg-red-950/40 border-red-500/30 text-red-400">650nm</button>
+                                    <button onclick="setLabLaser(610)" id="laser-btn-610" class="py-1 rounded font-bold font-mono text-[9px] border bg-orange-950/40 border-orange-500/30 text-orange-400">610nm</button>
+                                    <button onclick="setLabLaser(589)" id="laser-btn-589" class="py-1 rounded font-bold font-mono text-[9px] border bg-yellow-950/40 border-yellow-500/30 text-yellow-400">589nm</button>
+                                    <button onclick="setLabLaser(532)" id="laser-btn-532" class="py-1 rounded font-bold font-mono text-[9px] border bg-emerald-950/40 border-emerald-500/30 text-emerald-400">532nm</button>
+                                    <button onclick="setLabLaser(450)" id="laser-btn-450" class="py-1 rounded font-bold font-mono text-[9px] border bg-blue-950/40 border-blue-500/30 text-blue-400">450nm</button>
+                                    <button onclick="setLabLaser(405)" id="laser-btn-405" class="py-1 rounded font-bold font-mono text-[9px] border bg-violet-950/40 border-indigo-500/30 text-indigo-400">405nm</button>
+                                    <button onclick="setLabLaser(350)" id="laser-btn-350" class="py-1 rounded font-bold font-mono text-[9px] border bg-purple-950/40 border-purple-500/30 text-purple-400">350nm</button>
+                                    <button onclick="recordLabPoint()" class="py-1 rounded font-sans font-bold text-[9px] bg-indigo-600 hover:bg-indigo-700 text-slate-100 col-span-1 shadow-sm">Measure</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Regression Graph Fitting Panel -->
+                    <div class="lg:col-span-7 flex flex-col justify-between bg-slate-950 p-4 rounded-2xl border border-indigo-950/60 min-h-[350px]">
+                        <div class="flex justify-between items-center border-b border-indigo-950 pb-1.5 mb-2">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Frequency vs Stopping Potential (V_s)</span>
+                            <button onclick="clearLabPoints()" class="text-[9px] bg-slate-900 hover:bg-slate-800 border border-slate-800 px-2 py-0.5 rounded text-rose-400 font-mono transition-all">Clear Data</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch h-full">
+                            <!-- Canvas Plot -->
+                            <div class="md:col-span-7 bg-slate-900/40 border border-indigo-950/30 rounded-xl relative h-[180px] md:h-full">
+                                <canvas id="canvas-planck-fit" class="w-full h-full block"></canvas>
+                            </div>
+
+                            <!-- Data Log Table and Parameter Estimator -->
+                            <div class="md:col-span-5 flex flex-col justify-between gap-3 text-[10px] font-mono leading-relaxed">
+                                <div class="space-y-1 bg-slate-900/35 p-2 rounded-xl border border-indigo-950/20 max-h-[140px] overflow-y-auto">
+                                    <span class="text-[9px] text-slate-500 uppercase tracking-widest block font-bold mb-1 border-b border-indigo-950/20">Data Points Log</span>
+                                    <div id="planck-table-body" class="space-y-1">
+                                        <div class="text-slate-500 italic text-[9px]">No points measured yet. Click "Measure" above to log target wavelengths.</div>
+                                    </div>
+                                </div>
+
+                                <div id="hud-planck-fit" class="bg-indigo-950/15 border border-indigo-950/60 p-3 rounded-xl space-y-2">
+                                    <span class="text-[9px] uppercase tracking-wider text-indigo-300 font-sans block font-bold border-b border-indigo-950/50 pb-1">Mathematical Estimator HUD</span>
+                                    
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between"><span>Line Equation:</span> <span id="val-fit-eq" class="text-slate-300 font-bold text-[9px]">Waiting...</span></div>
+                                        <div class="flex justify-between"><span>Derived h:</span> <span id="val-fit-h" class="text-amber-400 font-bold">N/A</span></div>
+                                        <div class="flex justify-between"><span>Fit Error (%):</span> <span id="val-fit-err" class="text-indigo-400 font-bold">N/A</span></div>
+                                        <div class="flex justify-between"><span>Derived Work (Φ):</span> <span id="val-fit-phi" class="text-emerald-400 font-bold">N/A</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">6. Linearization of Einstein's Equation</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Einstein's explanation of the Photoelectric effect formulated the maximum kinetic energy of an escaped photoelectron:
+                $$E_{\max} = hf - \Phi$$
+                In physical circuit chambers, the stopping potential ($V_s$) represents the voltage required to halt even the fastest emitted electrons. Substituting $E_{\max} = eV_s$ into Einstein's relation and dividing by the elementary charge (\(e\)):
+                $$eV_s = hf - \Phi \implies V_s = \frac{h}{e}f - \frac{\Phi}{e}$$
+            </p>
+
+            <div class="bg-indigo-950/20 border border-indigo-900/40 p-5 rounded-2xl space-y-4 backdrop-blur-sm">
+                <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                    <h3 class="font-bold text-sm text-indigo-300 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-indigo-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        Linearization Proof &amp; Graphical Deduction (\(y = mx + c\))
+                    </h3>
+                    <span class="text-[10px] font-mono text-slate-400">Strict Mapping</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    By plotting the Stopping Potential (\(V_s\)) against light frequency (\(f\)), we evaluate the fundamental constants using a standard positive-slope representation:
+                </p>
+                <div class="bg-slate-950 p-4 rounded-xl space-y-3 font-mono text-xs border border-indigo-950/60 leading-relaxed">
+                    <div>
+                        <span class="text-indigo-400 font-sans font-bold">1. Positive Gradient of the Graph (\(m\)):</span>
+                        <p class="text-slate-400 mt-1 pl-4">
+                            $$\text{Gradient } (m) = \frac{h}{e}$$
+                            Multiplying the measured positive gradient by \(e\) (where \(e = 1.602 \times 10^{-19}\text{ C}\)) directly isolates **Planck's constant (\(h\))**.
+                        </p>
+                    </div>
+                    <div class="border-t border-indigo-950/40 pt-2">
+                        <span class="text-indigo-400 font-sans font-bold">2. Vertical y-intercept (\(c\)):</span>
+                        <p class="text-slate-400 mt-1 pl-4">
+                            $$\text{Intercept } (c) = -\frac{\Phi}{e}$$
+                            At \(f = 0\), the linear equation projects back to intersect the vertical potential axis in the negative region. The absolute value of this negative intercept directly yields the metal's **work function (\(\Phi\))** in Electronvolts (\(\text{eV}\)).
+                        </p>
+                    </div>
+                    <div class="border-t border-indigo-950/40 pt-2">
+                        <span class="text-indigo-400 font-sans font-bold">3. Horizontal x-intercept (\(f_0\)):</span>
+                        <p class="text-slate-400 mt-1 pl-4">
+                            At \(V_s = 0\):
+                            $$\frac{h}{e}f_0 - \frac{\Phi}{e} = 0 \implies hf_0 = \Phi \implies f_0 = \frac{\Phi}{h}$$
+                            This intercept directly isolates the **threshold frequency** below which photoelectric emission becomes physically impossible.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">7. Worked Example</h2>
+                <span class="text-xs font-mono text-slate-500">Photoelectric Equations</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Worked Example Card -->
+                <div class="bg-slate-900/40 border border-indigo-950/60 p-6 rounded-2xl space-y-4">
+                    <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span>Velocity of Photoelectrons</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        A clean potassium surface has a work function of \(2.25\text{ eV}\). Ultraviolet light with a wavelength of \(320\text{ nm}\) is incident on the plate. Compute the maximum velocity (\(v_{\max}\)) of the emitted photoelectrons.
+                    </p>
+                    <button onclick="toggleSolution('sol-potassium')" class="text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1">
+                        <span>Show Detailed Calculation</span>
+                        <svg id="arrow-potassium" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="sol-potassium" class="hidden text-xs text-slate-400 bg-slate-950/80 border border-indigo-950/40 p-4 rounded-xl space-y-2 leading-relaxed font-mono">
+                        <p class="font-bold text-indigo-300 font-sans">Calculation Sequence:</p>
+                        <p>1. Convert Potassium work function to Joules:
+                           $$\Phi = 2.25\text{ eV} \times 1.602 \times 10^{-19}\text{ J/eV} \approx 3.60 \times 10^{-19}\text{ J}$$
+                        </p>
+                        <p>2. Find incoming photon energy (\(E_p\)):
+                           $$E_p = \frac{hc}{\lambda} = \frac{(6.63 \times 10^{-34}\text{ J s}) \times (3.00 \times 10^8\text{ m/s})}{320 \times 10^{-9}\text{ m}} \approx 6.22 \times 10^{-19}\text{ J}$$
+                        </p>
+                        <p>3. Compute maximum kinetic energy (\(E_{\max}\)):
+                           $$E_{\max} = E_p - \Phi = 6.22 \times 10^{-19}\text{ J} - 3.60 \times 10^{-19}\text{ J} \approx 2.62 \times 10^{-19}\text{ J}$$
+                        </p>
+                        <p>4. Extract velocity using electron rest mass (\(m_e \approx 9.11 \times 10^{-31}\text{ kg}\)):
+                           $$E_{\max} = \frac{1}{2}m_e v^2 \implies v_{\max} = \sqrt{\frac{2 \cdot E_{\max}}{m_e}}$$
+                           $$v_{\max} = \sqrt{\frac{2 \times (2.62 \times 10^{-19}\text{ J})}{9.11 \times 10^{-31}\text{ kg}}} \approx 7.59 \times 10^5\text{ m/s}$$
+                        </p>
+                        <p class="text-emerald-400 font-sans font-semibold">Conclusion: Emitted photoelectrons leave potassium with a maximum velocity of approx 7.59 × 10⁵ m/s.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8">
+            <div class="flex justify-between items-center border-b border-indigo-950 pb-2">
+                <h2 class="text-2xl font-bold text-indigo-200">8. Calculation Challenges</h2>
+                <span class="text-xs font-mono text-slate-500">Independent Physics Assessment</span>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Task 1 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-indigo-950/40 space-y-4">
+                    <span class="text-indigo-400 font-bold text-sm block font-sans">Task 1: Monochromatic Light Maximum Kinetic Energy</span>
+                    <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                        Monochromatic light of wavelength 420 nm is incident on a metal surface. The work function of the metal is \(3.4 \times 10^{-19}\text{ J}\). Determine, in Joules, the maximum kinetic energy of an emitted electron.
+                    </p>
+                    <div class="flex gap-3 items-center text-xs">
+                        <input type="text" id="math-chal1" class="p-2 bg-slate-950 border border-indigo-950/40 rounded-lg w-44 outline-none focus:ring-1 focus:ring-indigo-500 text-slate-100 font-mono" placeholder="Compute Value">
+                        <button onclick="checkChallenge(1)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all font-sans">Submit</button>
+                    </div>
+                    <p id="math-feedback-1" class="text-xs font-semibold hidden p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-indigo-950/40 space-y-4">
+                    <span class="text-indigo-400 font-bold text-sm block font-sans">Task 2: Quantum-Efficiency and Electric Current Output</span>
+                    <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                        The same metal surface has dimensions of \(1.5\text{ mm} \times 2.0\text{ mm}\). Monochromatic light of wavelength 420 nm with an intensity of \(4.5 \times 10^{-6}\text{ W m}^{-2}\) is incident on the surface. On average, only one electron is successfully emitted for every 300 photons incident. Determine the initial electric current leaving the metal surface in Amperes.
+                    </p>
+                    <div class="flex gap-3 items-center text-xs">
+                        <input type="text" id="math-chal2" class="p-2 bg-slate-950 border border-indigo-950/40 rounded-lg w-44 outline-none focus:ring-1 focus:ring-indigo-500 text-slate-100 font-mono" placeholder="Compute Value">
+                        <button onclick="checkChallenge(2)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all font-sans">Submit</button>
+                    </div>
+                    <p id="math-feedback-2" class="text-xs font-semibold hidden p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-indigo-950/40 space-y-4">
+                    <span class="text-indigo-400 font-bold text-sm block font-sans">Task 3: Threshold Frequency Calculation</span>
+                    <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                        Calculate the threshold frequency \(f_0\) of a metal surface with a work function of \(3.4 \times 10^{-19}\text{ J}\).
+                    </p>
+                    <div class="flex gap-3 items-center text-xs">
+                        <input type="text" id="math-chal3" class="p-2 bg-slate-950 border border-indigo-950/40 rounded-lg w-44 outline-none focus:ring-1 focus:ring-indigo-500 text-slate-100 font-mono" placeholder="Compute Value">
+                        <button onclick="checkChallenge(3)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all font-sans">Submit</button>
+                    </div>
+                    <p id="math-feedback-3" class="text-xs font-semibold hidden p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Task 4 -->
+                <div class="bg-slate-900/40 p-6 rounded-2xl border border-indigo-950/40 space-y-4">
+                    <span class="text-indigo-400 font-bold text-sm block font-sans">Task 4: Stopping Potential Calculation</span>
+                    <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                        Using the maximum kinetic energy of the photoelectrons from Task 1, calculate the stopping potential \(V_s\) in Volts required to drop the photoelectric current completely to zero.
+                    </p>
+                    <div class="flex gap-3 items-center text-xs">
+                        <input type="text" id="math-chal4" class="p-2 bg-slate-950 border border-indigo-950/40 rounded-lg w-44 outline-none focus:ring-1 focus:ring-indigo-500 text-slate-100 font-mono" placeholder="Compute Value">
+                        <button onclick="checkChallenge(4)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all font-sans">Submit</button>
+                    </div>
+                    <p id="math-feedback-4" class="text-xs font-semibold hidden p-3 rounded-lg"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8 bg-slate-900/40 p-8 rounded-3xl border border-indigo-950 shadow-sm">
+            <div class="border-b border-indigo-950/60 pb-4">
+                <h2 class="text-2xl font-bold text-indigo-200">9. Knowledge Check</h2>
+                <p class="text-xs text-slate-400 mt-1">
+                    Evaluate your command of electroscope kinetics, work function physics, and photoelectric graph properties.
+                </p>
+            </div>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- MCQ 1 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Electroscope Dynamics</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Gold Leaf Results</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        1. What major conclusion can be drawn from the classical gold-leaf electroscope experiment when illuminated with intense visible/IR light compared to weak UV light?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(1, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-1">
+                            Option A: Electrons absorb continuous energy from electromagnetic waves, meaning intense red light will discharge the plate faster than weak UV light after a short latency delay.
+                        </button>
+                        <button onclick="gradeMCQ(1, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-1">
+                            Option B: Light interacts as localized packets of energy (photons) on a 1-to-1 basis with electrons. Only photons with energy greater than the work function can cause emission; intensity merely changes the rate of emitted electrons, not their individual energy.
+                        </button>
+                        <button onclick="gradeMCQ(1, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-1">
+                            Option C: Placing a glass sheet filter in front of the UV light increases the deflection angle because glass acts as a focus medium for photoelectron paths.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-1" class="hidden text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 2 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Wavelength Comparison</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Red vs Blue Light Curves</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        2. Red light incident on a metal surface produces photoelectrons, yielding a current-voltage graph. If the source is changed to blue light emitting the exact same number of photons per second as the red source, which of the following graph transitions is correct?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(2, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-2">
+                            Option A: The stopping potential remains unchanged, but the maximum saturation current of the blue source rises higher due to higher kinetic speed parameters.
+                        </button>
+                        <button onclick="gradeMCQ(2, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-2">
+                            Option B: The stopping potential becomes more negative (shifts left) and the maximum saturation current drops because blue photons carry higher momentum.
+                        </button>
+                        <button onclick="gradeMCQ(2, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-2">
+                            Option C: The stopping potential becomes more negative (shifts left) to reflect the higher maximum kinetic energy of the photoelectrons, while the maximum saturation current level remains identical because the rate of incoming photons is the same.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-2" class="hidden text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 3 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Illumination Dynamics</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Monochromatic Conditions</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        3. When the cathode of a photoelectric cell is illuminated with red light, a photoelectric current is produced. If the illumination is changed to blue light but the rate at which photons arrive at the cathode remains unchanged, which of the following statements is/are correct under these conditions?
+                        <span class="block mt-1 font-mono text-xs text-indigo-300">I. The number of electrons released is unchanged.<br>II. The current falls to zero.<br>III. The kinetic energy of the electrons increases.</span>
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(3, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-3">
+                            Option A: I only
+                        </button>
+                        <button onclick="gradeMCQ(3, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-3">
+                            Option B: I and II only
+                        </button>
+                        <button onclick="gradeMCQ(3, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-3">
+                            Option C: I and III only
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-3" class="hidden text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 4 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Instantaneous Emission</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Classical vs Quantum Waveforms</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        4. Monochromatic light is incident on a metal surface, and electrons are emitted instantaneously from the surface. According to quantum physics, why is this emission of electrons instantaneous?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(4, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-4">
+                            Option A: Light waves deliver energy continuously, meaning the first electron must wait for subsequent waves to build up amplitude before escaping.
+                        </button>
+                        <button onclick="gradeMCQ(4, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-4">
+                            Option B: Light interacts as localized packets (photons). A single electron absorbs a single photon's concentrated energy instantaneously. If this energy (\(hf\)) is greater than the work function (\(\Phi\)), the electron escapes immediately without any delay for thermal accumulation.
+                        </button>
+                        <button onclick="gradeMCQ(4, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-4">
+                            Option C: Instantaneous emission is caused by high intensity, which squeezes multiple wave peaks into the conducting lattice.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-4" class="hidden text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 5 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Intensity Invariance</span>
+                        <span class="text-[10px] text-slate-500 font-mono">Kinetic Energy Independent Limits</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        5. Why does the maximum kinetic energy of the emitted photoelectrons not depend on the intensity of the incident light?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(5, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-5">
+                            Option A: Increasing intensity only increases the number of photons hitting the surface per second (and hence the quantity of emitted electrons); it does not change the energy of individual photons (\(hf\)), which alone dictates the energy transferred during the 1-to-1 interaction.
+                        </button>
+                        <button onclick="gradeMCQ(5, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-5">
+                            Option B: Because the electrostatic potential inside the vacuum tube acts as a mechanical throttle, capping photoelectron energy at a set physical value.
+                        </button>
+                        <button onclick="gradeMCQ(5, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-5">
+                            Option C: Because the work function of a metal naturally scales higher as more incident light waves strike its outer crystal faces.
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-5" class="hidden text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 6 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono text-indigo-400 uppercase tracking-widest">Millikan Graphical Extraction</span>
+                        <span class="text-[10px] text-slate-500 font-mono font-sans">Planck Constant Extraction</span>
+                    </div>
+                    <p class="font-bold text-sm text-slate-200 font-sans">
+                        6. If you plot the stopping potential (\(V_s\)) on the vertical axis against the frequency (\(f\)) on the horizontal axis, what is the gradient of the resulting linear graph?
+                    </p>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs text-slate-300">
+                        <button onclick="gradeMCQ(6, 'A', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-6 font-sans">
+                            Option A: \(+\frac{h}{e}\)
+                        </button>
+                        <button onclick="gradeMCQ(6, 'B', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-6 font-sans">
+                            Option B: \(-\frac{h}{e}\)
+                        </button>
+                        <button onclick="gradeMCQ(6, 'C', this)" class="p-3 text-left bg-slate-950 border border-indigo-950/50 rounded-xl hover:bg-indigo-950/20 transition quiz-opt-6 font-sans">
+                            Option C: \(-\frac{\Phi}{e}\)
+                        </button>
+                    </div>
+                    <p id="mcq-feedback-6" class="hidden text-xs p-3 rounded-lg"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-indigo-300 py-12 px-6 text-center text-xs border-t border-indigo-950/60">
+        <p class="text-slate-500">&copy; 2026 Photoelectric Effect Masterclass. Aligned to IB / AQA / OCR / EDEXCEL specifications.</p>
+    </footer>
+
+    <script>
+        // Physical Constants
+        const h_Planck = 6.62607015e-34;  // Rigorous Planck's Constant (J s)
+        const c_light = 299792458;      // Rigorous Speed of Light (m/s)
+        const k_Boltzmann = 1.380649e-23; // Rigorous Boltzmann Constant (J/K)
+        const e_charge = 1.602176634e-19; // Rigorous Elementary charge (C)
+        const m_e = 9.1093837e-31;       // Rigorous Electron mass (kg)
+
+        // Target solutions for calculation challenges
+        const solutions = {
+            1: { value: "1.34e-19", solution: "1. Incoming photon energy is: \\(E_p = \\frac{hc}{\\lambda} = \\frac{6.626 \\times 10^{-34} \\times 2.998 \\times 10^8}{420 \\times 10^{-9}\\text{ m}} \\approx 4.73 \\times 10^{-19}\\text{ J}\\). <br>2. Einstein's photoelectric equation states: \\(E_{\\max} = E_p - \\Phi\\). <br>3. Substitute the work function: \\(E_{\\max} = 4.73 \\times 10^{-19}\\text{ J} - 3.4 \\times 10^{-19}\\text{ J} \\approx 1.33 \\times 10^{-19}\\text{ J}\\)." },
+            2: { value: "1.52e-14", solution: "1. Find surface Area: \\(1.5\\text{ mm} \\times 2.0\\text{ mm} = 3.0 \\times 10^{-6}\\text{ m}^2\\). <br>2. Total incident Power: \\(P = I \\times \\text{Area} = (4.5 \\times 10^{-6}\\text{ W m}^{-2}) \\times (3.0 \\times 10^{-6}\\text{ m}^2) = 1.35 \\times 10^{-11}\\text{ W}\\). <br>3. Photons arriving per second: \\(N_p = \\frac{P}{E_p} = \\frac{1.35 \\times 10^{-11}\\text{ J/s}}{4.73 \\times 10^{-19}\\text{ J}} \\approx 2.85 \\times 10^7\\text{ photons/s}\\). <br>4. Emitted electrons per second with quantum efficiency \\(1\\text{ in }300\\): \\(N_e = \\frac{N_p}{300} \\approx 9.5 \\times 10^4\\text{ electrons/s}\\). <br>5. Initial current leaving surface: \\(Current = N_e \\times e = (9.5 \\times 10^4) \\times (1.602 \\times 10^{-19}\\text{ C}) \\approx 1.52 \\times 10^{-14}\\text{ A}\\)." },
+            3: { value: "5.13e14", solution: "1. The threshold frequency is defined at \\(E_{\\max} = 0 \\implies h f_0 = \\Phi\\). <br>2. Solving for \\(f_0\\): \\(f_0 = \\frac{\\Phi}{h} = \\frac{3.4 \\times 10^{-19}\\text{ J}}{6.626 \\times 10^{-34}\\text{ J s}} \\approx 5.13 \\times 10^{14}\\text{ Hz}\\)." },
+            4: { value: "0.84", solution: "1. Stopping potential energy conversion: \\(E_{\\max} = e V_s \\implies V_s = \\frac{E_{\\max}}{e}\\). <br>2. From Task 1, \\(E_{\\max} \\approx 1.33 \\times 10^{-19}\\text{ J}\\). <br>3. Compute \\(V_s = \\frac{1.33 \\times 10^{-19}\\text{ J}}{1.602 \\times 10^{-19}\\text{ C}} \\approx 0.83\\text{ V}\\)." }
+        };
+
+        const mcqAnswers = {
+            1: 'B',
+            2: 'C',
+            3: 'C',
+            4: 'B',
+            5: 'A',
+            6: 'A'
+        };
+
+        const mcqExplanations = {
+            1: "Correct! Gold-leaf electroscope results explicitly support the quantized photon model of light, demonstrating that continuous classical accumulation of energy does not apply to microscopic work function thresholds.",
+            2: "Correct! Changing the wavelength from red to blue increases photon energy ($f_{\\text{blue}} > f_{\\text{red}}$), requiring a larger negative stopping potential to turn them back. Since the total rate of photons arriving is identical, the total saturation current remains unchanged.",
+            3: "Correct! The photon energy increases, increasing kinetic energy (III). Since the rate of arriving photons is constant, the rate of photoelectron emission remains identical, making the number of electrons released unchanged (I).",
+            4: "Correct! Packet energy delivery operates instantaneously. No continuous amplitude accumulation period is required because a single collision with a sufficiently energetic photon causes immediate emission.",
+            5: "Correct! Intensity represents the quantity of photons, not their individual energy. Increasing intensity yields a higher current but does not change the maximum kinetic energy of any single electron.",
+            6: "Correct! Rearranging Einstein's equation yields $V_s = \\frac{h}{e}f - \\frac{\\Phi}{e}$. Plotted this way, the slope is the positive constant $\\frac{h}{e}$!"
+        };
+
+        // Schrödinger's Box State
+        let schrodingerState = "superposition";
+        function toggleSchrodingerBox() {
+            const deadG = document.getElementById('cat-state-dead');
+            const aliveG = document.getElementById('cat-state-alive');
+            const superG = document.getElementById('cat-state-superposition');
+            const btnText = document.getElementById('schrodinger-btn-text');
+            const logText = document.getElementById('val-sch-status');
+            const logMath = document.getElementById('val-sch-math');
+
+            if (schrodingerState === "superposition") {
+                // Collapse the wavefunction
+                const roll = Math.random();
+                if (roll > 0.5) {
+                    schrodingerState = "alive";
+                    aliveG.classList.remove('opacity-0');
+                    superG.classList.add('hidden');
+                    btnText.innerText = "Reset Wavefunction";
+                    logText.innerText = "COLLAPSED - Cat is Alive! 🐱";
+                    logText.className = "text-emerald-400 font-bold";
+                    logMath.innerHTML = "The state vector collapsed into the alive eigenstate: \\(|\\psi\\rangle = |\\text{Alive}\\rangle\\). Probability resolved.";
+                } else {
+                    schrodingerState = "dead";
+                    deadG.classList.remove('opacity-0');
+                    superG.classList.add('hidden');
+                    btnText.innerText = "Reset Wavefunction";
+                    logText.innerText = "COLLAPSED - Cat is Dead! 💀";
+                    logText.className = "text-rose-500 font-bold";
+                    logMath.innerHTML = "The state vector collapsed into the dead eigenstate: \\(|\\psi\\rangle = |\\text{Dead}\\rangle\\). Probability resolved.";
+                }
+            } else {
+                // Reset to superposition
+                schrodingerState = "superposition";
+                deadG.classList.add('opacity-0');
+                aliveG.classList.add('opacity-0');
+                superG.classList.remove('hidden');
+                btnText.innerText = "Open Observer Box";
+                logText.innerText = "Unobserved Superposition";
+                logText.className = "text-sky-400 font-bold";
+                logMath.innerHTML = "The system is in a linear combination of mutually exclusive eigenstates until a macroscopic measurement collapses it.";
+            }
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([logMath]);
+            }
+        }
+
+        // Gold-Leaf Electroscope State
+        let elState = {
+            chargeType: 'negative', // 'negative', 'positive', 'neutral'
+            chargeLevel: 1.0,       // 0 to 1.0 representing deflecting amount
+            lightSource: 'uv',      // 'uv', 'blue', 'red', 'ir'
+            glassFilter: false,
+            electrons: []
+        };
+
+        function resetElectroscope() {
+            const chargeType = document.getElementById('select-el-charge').value;
+            elState.chargeType = chargeType;
+            elState.chargeLevel = (chargeType === 'neutral') ? 0.0 : 1.0;
+            updateElectroscope();
+        }
+
+        function dischargeElectroscopeManual() {
+            elState.chargeType = 'neutral';
+            elState.chargeLevel = 0.0;
+            document.getElementById('select-el-charge').value = 'neutral';
+            updateElectroscope();
+        }
+
+        function updateElectroscope() {
+            elState.lightSource = document.getElementById('select-el-light').value;
+            elState.glassFilter = document.getElementById('check-el-glass').checked;
+
+            const log = document.getElementById('electroscope-log-text');
+            const glassOverlay = document.getElementById('el-glass-overlay');
+            const lightBeam = document.getElementById('el-light-beam');
+
+            // Toggle glass shield visual
+            if (elState.glassFilter) {
+                glassOverlay.classList.remove('opacity-0');
+            } else {
+                glassOverlay.classList.add('opacity-0');
+            }
+
+            // Update Light beam color
+            let beamColor = "rgba(0,0,0,0)";
+            if (elState.lightSource === 'uv') beamColor = "rgba(168, 85, 247, 0.2)";
+            else if (elState.lightSource === 'blue') beamColor = "rgba(59, 130, 246, 0.25)";
+            else if (elState.lightSource === 'red') beamColor = "rgba(239, 68, 68, 0.25)";
+            else if (elState.lightSource === 'ir') beamColor = "rgba(251, 146, 60, 0.15)";
+            lightBeam.setAttribute('fill', beamColor);
+
+            // Log analysis text
+            if (elState.chargeType === 'neutral') {
+                log.innerText = "The electroscope is completely neutral. The gold leaf lies flat against the central conducting stem.";
+            } else if (elState.chargeType === 'positive') {
+                log.innerText = "The electroscope is positively charged. The leaf remains fully diverged because positive fields immediately pull emitted electrons back into the metal surface, preventing discharge.";
+            } else if (elState.chargeType === 'negative') {
+                if (elState.lightSource === 'uv' && !elState.glassFilter) {
+                    log.innerText = "EMISSION ONGOING! High-energy UV photons overcome potassium/zinc work function barriers. Photoelectrons escape, dropping the net negative charge and causing the leaf to slowly discharge.";
+                } else if (elState.lightSource === 'uv' && elState.glassFilter) {
+                    log.innerText = "UV Light is incident, but the glass sheet completely absorbs UV radiation. No electrons are emitted; the gold leaf remains diverged.";
+                } else {
+                    log.innerText = `The leaf remains diverged. ${elState.lightSource.toUpperCase()} photons do not possess enough quantum energy (hf) to overcome the work function. No photoelectrons escape.`;
+                }
+            }
+        }
+
+        // Animate Electroscope dynamics
+        function animateElectroscope() {
+            const goldLeaf = document.getElementById('el-gold-leaf');
+            const chargeSignsG = document.getElementById('el-charge-signs');
+            const electronsG = document.getElementById('el-electrons');
+
+            if (!goldLeaf) return;
+
+            // Handle UV decay on negative charge state
+            if (elState.chargeType === 'negative' && elState.lightSource === 'uv' && !elState.glassFilter) {
+                elState.chargeLevel = Math.max(0, elState.chargeLevel - 0.002);
+                
+                // Spawn animated electron dots fly off the plate
+                if (Math.random() < 0.15 && elState.chargeLevel > 0.02) {
+                    elState.electrons.push({
+                        x: 150 + (Math.random() - 0.5) * 60,
+                        y: 60,
+                        vx: -1.5 - Math.random() * 2,
+                        vy: -0.5 + (Math.random() - 0.5) * 2,
+                        life: 1.0
+                    });
+                }
+            }
+
+            // Clean & Render electron vectors
+            electronsG.innerHTML = '';
+            elState.electrons.forEach((elec, idx) => {
+                elec.x += elec.vx;
+                elec.y += elec.vy;
+                elec.life -= 0.02;
+
+                if (elec.life > 0) {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute('cx', elec.x);
+                    circle.setAttribute('cy', elec.y);
+                    circle.setAttribute('r', '3');
+                    circle.setAttribute('fill', '#f43f5e');
+                    circle.setAttribute('opacity', elec.life);
+                    electronsG.appendChild(circle);
+                }
+            });
+            elState.electrons = elState.electrons.filter(e => e.life > 0);
+
+            // Update rotation of gold leaf based on actual charge level
+            const angle = elState.chargeLevel * 35; 
+            goldLeaf.setAttribute('transform', `rotate(${angle})`);
+
+            // Draw Charge markers (+ or -) inside the container
+            chargeSignsG.innerHTML = '';
+            if (elState.chargeType !== 'neutral' && elState.chargeLevel > 0.05) {
+                const char = elState.chargeType === 'positive' ? '+' : '-';
+                const count = Math.ceil(elState.chargeLevel * 4);
+                
+                // Draw signs on plate
+                for (let i = 0; i < count; i++) {
+                    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    text.setAttribute('x', 125 + i * 16);
+                    text.setAttribute('y', 85);
+                    text.setAttribute('fill', elState.chargeType === 'positive' ? '#ef4444' : '#38bdf8');
+                    text.textContent = char;
+                    chargeSignsG.appendChild(text);
+                }
+            }
+        }
+
+        // Millikan Phototube state
+        let phototube = {
+            wave: 420,       // wavelength in nm
+            intensity: 100,  // % of incoming light
+            voltage: 0.0,    // reverse potential in V
+            electrons: []
+        };
+
+        function updatePhototubeParams() {
+            phototube.wave = parseInt(document.getElementById('slider-cell-wave').value);
+            phototube.intensity = parseInt(document.getElementById('slider-cell-intensity').value);
+            phototube.voltage = parseFloat(document.getElementById('slider-cell-voltage').value);
+
+            // Update UI readouts
+            document.getElementById('lbl-cell-wave').innerText = `${phototube.wave} nm`;
+            document.getElementById('lbl-cell-intensity').innerText = `${phototube.intensity}%`;
+            document.getElementById('lbl-cell-voltage').innerText = `${phototube.voltage.toFixed(2)} V`;
+
+            // Calculate physics variables
+            const f_light = c_light / (phototube.wave * 1e-9);
+            const photon_E = h_Planck * f_light; // in Joules
+            const phi_k = 2.1 * e_charge; // Potassium-like work function ~ 2.1 eV
+
+            let ke_max_j = photon_E - phi_k;
+            if (ke_max_j < 0) ke_max_j = 0;
+            const ke_max_ev = ke_max_j / e_charge;
+
+            const stoppingPotential = ke_max_ev;
+
+            // Calculate current
+            let current = 0;
+            let efficiencyFactor = 0;
+            
+            if (ke_max_ev > 0 && phototube.intensity > 0) {
+                // If voltage is less than stopping potential, some electrons reach anode
+                if (phototube.voltage >= stoppingPotential) {
+                    current = 0;
+                    efficiencyFactor = 0;
+                } else {
+                    // Current increases as negative voltage drops closer to 0
+                    const voltageRatio = Math.max(0, 1 - (phototube.voltage / stoppingPotential));
+                    current = 15.0 * (phototube.intensity / 100) * Math.sqrt(voltageRatio) * (phototube.wave < 500 ? 1.0 : 0.4);
+                    efficiencyFactor = Math.round(voltageRatio * 100);
+                }
+            }
+
+            document.getElementById('val-cell-ke').innerText = `${ke_max_ev.toFixed(2)} eV`;
+            document.getElementById('val-cell-current').innerText = `${current.toFixed(1)} pA`;
+            document.getElementById('val-cell-state').innerText = `${ke_max_ev > 0 ? (phototube.voltage >= stoppingPotential ? '0%' : `${efficiencyFactor}%`) : '0% (No Emission)'}`;
+        }
+
+        function drawPhototube(canvas, ctx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const midY = canvas.height / 2;
+            const cathX = 50;
+            const anodX = canvas.width - 50;
+
+            // Draw vacuum tube envelope
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.4)';
+            ctx.beginPath();
+            ctx.arc(cathX + 20, midY, 60, Math.PI / 2, -Math.PI / 2);
+            ctx.lineTo(anodX - 20, midY - 60);
+            ctx.arc(anodX - 20, midY, 60, -Math.PI / 2, Math.PI / 2);
+            ctx.lineTo(cathX + 20, midY + 60);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Draw Cathode (Left metallic surface)
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(cathX, midY - 40, 8, 80);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.strokeRect(cathX, midY - 40, 8, 80);
+
+            // Draw Anode (Right target wire)
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(anodX - 4, midY - 30, 4, 60);
+
+            // Draw Incoming Wavelength Waves (Colored lines)
+            const color = getWavelengthColor(phototube.wave);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i < cathX - 10; i += 5) {
+                const waveY = midY - 10 + Math.sin(i * 0.15 - Date.now() * 0.02) * 10;
+                if (i === 0) ctx.moveTo(i, waveY);
+                else ctx.lineTo(i, waveY);
+            }
+            ctx.stroke();
+
+            // Physics calculation variables
+            const f_light = c_light / (phototube.wave * 1e-9);
+            const photon_E = h_Planck * f_light;
+            const phi_k = 2.1 * e_charge; // Potassium work function ~2.1 eV
+            const max_ke = Math.max(0, photon_E - phi_k);
+
+            // Max launch velocity proportional to sqrt(KE)
+            const max_velocity = Math.sqrt((2 * max_ke) / m_e);
+            const scaleSpeed = max_velocity / 1e6 * 2.5; // Scaled for physics visualizer
+
+            // Spawn electrons on the cathode based on intensity and wavelength threshold
+            if (max_ke > 0 && phototube.intensity > 0 && Math.random() < (phototube.intensity / 100) * 0.4) {
+                // Electron speeds range from 0 to maximum launch velocity
+                const speed = scaleSpeed * (0.6 + Math.random() * 0.4);
+                phototube.electrons.push({
+                    x: cathX + 8,
+                    y: midY + (Math.random() - 0.5) * 60,
+                    vx: speed,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    active: true
+                });
+            }
+
+            // Animate flying electrons inside the vacuum tube
+            phototube.electrons.forEach((elec) => {
+                // Apply deceleration force due to reverse stopping potential
+                const deceleration = (phototube.voltage * 0.2); 
+                elec.vx -= deceleration;
+
+                elec.x += elec.vx;
+                elec.y += elec.vy;
+
+                // Check collision at anode (Right edge)
+                if (elec.x >= anodX - 4 && elec.vx > 0) {
+                    elec.active = false;
+                }
+
+                // If electron decelerated completely and began traveling backward to cathode
+                if (elec.x <= cathX + 8 && elec.vx < 0) {
+                    elec.active = false;
+                }
+
+                // Draw photoelectron (Glowing cyan sphere)
+                ctx.fillStyle = '#0ea5e9';
+                ctx.shadowColor = '#0ea5e9';
+                ctx.shadowBlur = 4;
+                ctx.beginPath();
+                ctx.arc(elec.x, elec.y, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0; // reset
+            });
+
+            // Filter dead particles
+            phototube.electrons = phototube.electrons.filter(e => e.active);
+
+            // Draw circuit meters and labels
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '9px monospace';
+            ctx.fillText("CATHODE (-)", cathX - 10, midY - 50);
+            ctx.fillText("ANODE (+)", anodX - 35, midY - 40);
+        }
+
+        // Helper: Convert wavelength to approximate RGB string
+        function getWavelengthColor(wl) {
+            if (wl < 380) return 'rgba(168, 85, 247, 0.8)'; // UV
+            if (wl < 430) return 'rgba(139, 92, 246, 0.8)'; // Violet
+            if (wl < 480) return 'rgba(59, 130, 246, 0.8)';  // Blue
+            if (wl < 560) return 'rgba(16, 185, 129, 0.8)';  // Green
+            if (wl < 600) return 'rgba(234, 179, 8, 0.8)';   // Yellow/Orange
+            return 'rgba(239, 68, 68, 0.8)';                 // Red / Infrared
+        }
+
+        function drawBlackbodyCurve() {
+            const canvas = document.getElementById('canvas-blackbody');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const temp = parseFloat(document.getElementById('slider-bb-temp').value);
+            document.getElementById('lbl-bb-temp').innerText = `${temp} K`;
+
+            const padLeft = 40;
+            const padBottom = 30;
+            const plotW = canvas.width - padLeft - 20;
+            const plotH = canvas.height - padBottom - 20;
+
+            // Draw Axes
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padLeft, 10);
+            ctx.lineTo(padLeft, canvas.height - padBottom);
+            ctx.lineTo(canvas.width - 10, canvas.height - padBottom);
+            ctx.stroke();
+
+            // Label Axes
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '8px monospace';
+            ctx.fillText("Wavelength, λ (nm)", canvas.width - 120, canvas.height - 12);
+            
+            ctx.save();
+            ctx.translate(12, 120);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText("Spectral Density, u_λ (SI Units)", 0, 0);
+            ctx.restore();
+
+            // Set up a standard physical scale based on max Planck intensity at T=6500K
+            const maxIntensityScale = 2.1e6;
+            const scaleY = plotH / maxIntensityScale;
+
+            // 1. Plot Planck's Quantized Reality (Solid curve)
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for (let x = 0; x < plotW; x++) {
+                // map x pixels to wavelength in nm (range 100 to 3000 nm)
+                const wl_nm = 100 + (x / plotW) * 2900;
+                const wl_m = wl_nm * 1e-9;
+
+                // Accurate Planck spectral energy density formula
+                const exponent = (h_Planck * c_light) / (wl_m * k_Boltzmann * temp);
+                let planck_intensity = 0;
+                
+                if (exponent < 700) { // Protect from exponential overflow
+                    planck_intensity = (8 * Math.PI * h_Planck * c_light) / (Math.pow(wl_m, 5) * (Math.exp(exponent) - 1));
+                }
+
+                // Map value to canvas pixel coordinates
+                const y_pixel = (canvas.height - padBottom) - (planck_intensity * scaleY);
+                if (x === 0) ctx.moveTo(padLeft + x, y_pixel);
+                else ctx.lineTo(padLeft + x, y_pixel);
+            }
+            ctx.stroke();
+
+            // 2. Plot Rayleigh-Jeans classical wave theory (Dashed curve)
+            ctx.strokeStyle = 'rgba(244, 63, 94, 0.7)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            for (let x = 0; x < plotW; x++) {
+                const wl_nm = 100 + (x / plotW) * 2900;
+                const wl_m = wl_nm * 1e-9;
+
+                // Classical Rayleigh-Jeans Formula: u_λ = 8 * pi * k_B * T / λ^4
+                const rj_intensity = (8 * Math.PI * k_Boltzmann * temp) / Math.pow(wl_m, 4);
+
+                const y_pixel_class = (canvas.height - padBottom) - (rj_intensity * scaleY);
+                if (x === 0) ctx.moveTo(padLeft + x, y_pixel_class);
+                else {
+                    // Prevent classical line drawing completely shooting off the top of the canvas
+                    if (y_pixel_class > 5) ctx.lineTo(padLeft + x, y_pixel_class);
+                }
+            }
+            ctx.stroke();
+            ctx.setLineDash([]); // reset
+
+            // Draw Visible Light Spectrum underlay bar
+            // Wavelength range for visible light: 380 - 750 nm
+            const x_380 = padLeft + ((380 - 100) / 2900) * plotW;
+            const x_750 = padLeft + ((750 - 100) / 2900) * plotW;
+            const gradient = ctx.createLinearGradient(x_380, 0, x_750, 0);
+            gradient.addColorStop(0, 'rgba(168, 85, 247, 0.3)');
+            gradient.addColorStop(0.2, 'rgba(59, 130, 246, 0.3)');
+            gradient.addColorStop(0.4, 'rgba(16, 185, 129, 0.3)');
+            gradient.addColorStop(0.6, 'rgba(234, 179, 8, 0.3)');
+            gradient.addColorStop(1, 'rgba(239, 68, 68, 0.3)');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(x_380, canvas.height - padBottom, x_750 - x_380, 8);
+            ctx.fillStyle = '#64748b';
+            ctx.font = '6px monospace';
+            ctx.fillText("VISIBLE RANGE", x_380 + 10, canvas.height - padBottom + 16);
+        }
+
+        let planckLab = {
+            metal: 'cesium', // default metal selection
+            laserWavelength: 450, // default nm
+            useNoise: false,
+            points: [], // experimental logs: { wave, f (10^14 Hz), vs (V), color }
+            metals: {
+                cesium: { name: 'Cesium', phi: 2.14 },
+                potassium: { name: 'Potassium', phi: 2.29 },
+                sodium: { name: 'Sodium', phi: 2.36 },
+                calcium: { name: 'Calcium', phi: 2.90 }
+            },
+            sweepVal: 0,
+            sweepActive: false,
+            electrons: []
+        };
+
+        function setLabNoise(state) {
+            planckLab.useNoise = state;
+            document.getElementById('btn-noise-off').className = !state ? "px-2 py-0.5 rounded font-bold transition-all bg-indigo-600 text-white" : "px-2 py-0.5 rounded font-bold transition-all bg-slate-900 text-slate-400 border border-slate-800";
+            document.getElementById('btn-noise-on').className = state ? "px-2 py-0.5 rounded font-bold transition-all bg-indigo-600 text-white" : "px-2 py-0.5 rounded font-bold transition-all bg-slate-900 text-slate-400 border border-slate-800";
+            clearLabPoints();
+        }
+
+        function changeLabMetal() {
+            planckLab.metal = document.getElementById('select-lab-metal').value;
+            clearLabPoints();
+        }
+
+        function setLabLaser(wl) {
+            planckLab.laserWavelength = wl;
+            // Highlight button
+            const laserWavelengths = [650, 610, 589, 532, 450, 405, 350];
+            laserWavelengths.forEach(w => {
+                const btn = document.getElementById(`laser-btn-${w}`);
+                if (btn) {
+                    if (w === wl) {
+                        btn.style.borderWidth = '1.5px';
+                        btn.style.borderColor = getWavelengthBorderColor(w);
+                        btn.style.background = 'rgba(99, 102, 241, 0.15)';
+                    } else {
+                        btn.style.borderWidth = '1px';
+                        btn.style.borderColor = 'rgba(30, 41, 59, 0.4)';
+                        btn.style.background = 'rgba(15, 23, 42, 0.2)';
+                    }
+                }
+            });
+        }
+
+        function getWavelengthBorderColor(w) {
+            if (w === 650) return '#ef4444';
+            if (w === 610) return '#f97316';
+            if (w === 589) return '#eab308';
+            if (w === 532) return '#10b981';
+            if (w === 450) return '#3b82f6';
+            if (w === 405) return '#6366f1';
+            return '#a855f7';
+        }
+
+        function clearLabPoints() {
+            planckLab.points = [];
+            planckLab.electrons = [];
+            updatePlanckTable();
+            drawPlanckFittingGraph();
+        }
+
+        // Sweep voltage and measure exact stopping potential safely
+        function recordLabPoint() {
+            if (planckLab.sweepActive) return; // prevent multiple sweeps
+
+            const metalData = planckLab.metals[planckLab.metal];
+            const lambda = planckLab.laserWavelength * 1e-9;
+            const f_light = c_light / lambda; // Hz
+            const photon_E_eV = (h_Planck * f_light) / e_charge; // eV
+
+            let Vs = photon_E_eV - metalData.phi;
+            if (Vs < 0) {
+                Vs = 0; // Wavelength is below the photoemission threshold
+            } else if (planckLab.useNoise) {
+                // Add minor random physical fluctuation to simulate realistic measurement errors (1-3% max variance)
+                const noise = (Math.random() - 0.5) * 0.04; 
+                Vs = Math.max(0, Vs + noise);
+            }
+
+            // Animate a sweeping voltmeter visually on the cathode canvas
+            planckLab.sweepActive = true;
+            planckLab.sweepVal = 0.0;
+            
+            const targetVs = Vs;
+            const step = () => {
+                if (planckLab.sweepVal < targetVs) {
+                    planckLab.sweepVal += 0.05;
+                    setTimeout(step, 15);
+                } else {
+                    planckLab.sweepVal = targetVs;
+                    planckLab.sweepActive = false;
+
+                    // Log point in table only if emission was successful
+                    const exists = planckLab.points.some(p => p.wave === planckLab.laserWavelength);
+                    if (!exists && targetVs > 0) {
+                        planckLab.points.push({
+                            wave: planckLab.laserWavelength,
+                            f: f_light / 1e14, // unit of 10^14 Hz for scaling
+                            vs: targetVs,
+                            color: getWavelengthColor(planckLab.laserWavelength)
+                        });
+                        // Sort points by frequency ascending
+                        planckLab.points.sort((a, b) => a.f - b.f);
+                        updatePlanckTable();
+                        drawPlanckFittingGraph();
+                    } else if (targetVs === 0) {
+                        // Notify that wavelength is below metal's work function threshold
+                        const logBox = document.getElementById('planck-table-body');
+                        logBox.innerHTML += `<div class="text-rose-400 text-[9px] border-l-2 border-rose-500 pl-1 py-0.5">λ = ${planckLab.laserWavelength}nm is below ${metalData.name}'s photoelectric threshold!</div>`;
+                    }
+                }
+            };
+            step();
+        }
+
+        function updatePlanckTable() {
+            const body = document.getElementById('planck-table-body');
+            if (planckLab.points.length === 0) {
+                body.innerHTML = `<div class="text-slate-500 italic text-[9px]">No points measured yet. Choose a laser and click "Measure".</div>`;
+                document.getElementById('val-fit-eq').innerText = "Waiting for points...";
+                document.getElementById('val-fit-h').innerText = "N/A";
+                document.getElementById('val-fit-err').innerText = "N/A";
+                document.getElementById('val-fit-phi').innerText = "N/A";
+                return;
+            }
+
+            let html = '';
+            planckLab.points.forEach(p => {
+                html += `
+                    <div class="flex justify-between items-center text-[9px] border-b border-indigo-950/20 py-0.5">
+                        <span class="font-bold" style="color: ${p.color};">${p.wave} nm</span>
+                        <span>f: <b class="text-slate-300">${p.f.toFixed(2)}</b> PHz</span>
+                        <span>Stopping V_s: <b class="text-indigo-400">${p.vs.toFixed(2)} V</b></span>
+                    </div>
+                `;
+            });
+            body.innerHTML = html;
+
+            // Trigger linear least squares regression parameters
+            calculatePlanckRegression();
+        }
+
+        // Run Least Squares Fit: y = mx + c where y = stopping potential (V_s), x = frequency (f in 10^14 Hz)
+        function calculatePlanckRegression() {
+            const pts = planckLab.points;
+            if (pts.length < 2) {
+                document.getElementById('val-fit-eq').innerText = "Waiting for more data points...";
+                return;
+            }
+
+            let n = pts.length;
+            let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+            for (let i = 0; i < n; i++) {
+                let x_val = pts[i].f;
+                let y_val = pts[i].vs; 
+                sumX += x_val;
+                sumY += y_val;
+                sumXY += x_val * y_val;
+                sumXX += x_val * x_val;
+            }
+
+            let slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX); // naturally positive
+            let intercept = (sumY - slope * sumX) / n; // naturally negative, representing the negative work function
+
+            // V_s = (h/e)*f - Phi/e
+            // slope = h / (e * 1e14) -> h = slope * e * 1e14
+            let h_derived = slope * e_charge * 1e14;
+            let phi_derived = -intercept; // work function is positive, so Phi = -intercept
+
+            const pctError = Math.abs((h_derived - h_Planck) / h_Planck) * 100;
+
+            document.getElementById('val-fit-eq').innerText = `V_s = ${slope.toFixed(2)}f - ${Math.abs(intercept).toFixed(2)}`;
+            document.getElementById('val-fit-h').innerText = `${(h_derived / 1e-34).toFixed(3)} × 10⁻³⁴ J·s`;
+            document.getElementById('val-fit-err').innerText = `${pctError.toFixed(2)}%`;
+            document.getElementById('val-fit-phi').innerText = `${phi_derived.toFixed(2)} eV`;
+        }
+
+        function drawPlanckFittingGraph() {
+            const canvas = document.getElementById('canvas-planck-fit');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const padLeft = 40;
+            const padBottom = 25;
+            const plotW = canvas.width - padLeft - 15;
+            const plotH = canvas.height - padBottom - 15;
+
+            // Coordinate plotting helper with custom scaling to display f=0 (y-intercept)
+            // x-axis runs from 0 to 9 PHz (10^14 Hz)
+            // y-axis runs from -3.5 V to +2.5 V
+            function getCanvasCoords(f, vVal) {
+                let cx = padLeft + (f / 9.0) * plotW;
+                let normalizedV = (vVal + 3.5) / 6.0; // map [-3.5, +2.5] to [0, 1]
+                let cy = (canvas.height - padBottom) - normalizedV * plotH;
+                return { x: cx, y: cy };
+            }
+
+            // Draw clean background grid lines
+            ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+            ctx.lineWidth = 1;
+            // vertical grid lines (frequency 0.0 to 9.0)
+            for (let f = 0; f <= 9; f++) {
+                let coords = getCanvasCoords(f, 0);
+                ctx.beginPath();
+                ctx.moveTo(coords.x, 15);
+                ctx.lineTo(coords.x, canvas.height - padBottom);
+                ctx.stroke();
+
+                // Draw x-axis labels at the bottom of the grid lines
+                if (f % 2 === 0 || f === 0) {
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '6px monospace';
+                    ctx.fillText(`${f}`, coords.x - 3, canvas.height - padBottom + 10);
+                }
+            }
+            // horizontal grid lines (potential -3.5V to +2.5V)
+            for (let v = -7; v <= 5; v++) {
+                let vVal = v * 0.5; // intervals of 0.5 V
+                let coords = getCanvasCoords(0, vVal);
+                ctx.beginPath();
+                ctx.moveTo(padLeft, coords.y);
+                ctx.lineTo(canvas.width - 15, coords.y);
+                ctx.stroke();
+
+                // Draw y-axis labels on selected grid lines
+                if (v % 2 === 0) {
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '6px monospace';
+                    ctx.fillText(`${vVal > 0 ? '+' : ''}${vVal.toFixed(1)}V`, padLeft - 28, coords.y + 2);
+                }
+            }
+
+            // Draw primary axes (Y-axis at f=0, and horizontal 0V reference line)
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padLeft, 10);
+            ctx.lineTo(padLeft, canvas.height - padBottom);
+            ctx.stroke();
+
+            // Bold horizontal 0V line
+            let zeroCoords = getCanvasCoords(0, 0.0);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padLeft, zeroCoords.y);
+            ctx.lineTo(canvas.width - 10, zeroCoords.y);
+            ctx.stroke();
+
+            // Label coordinates
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '7px monospace';
+            ctx.fillText("Frequency, f (PHz / 10¹⁴ Hz)", canvas.width - 140, zeroCoords.y + 10);
+            
+            ctx.save();
+            ctx.translate(10, 100);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText("Stopping Potential, V_s (V)", 0, 0);
+            ctx.restore();
+
+            // If we have at least 2 logged data points, render the positive-gradient regression line
+            if (planckLab.points.length >= 2) {
+                let n = planckLab.points.length;
+                let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+                for (let i = 0; i < n; i++) {
+                    let x_val = planckLab.points[i].f;
+                    let y_val = planckLab.points[i].vs;
+                    sumX += x_val;
+                    sumY += y_val;
+                    sumXY += x_val * y_val;
+                    sumXX += x_val * x_val;
+                }
+
+                let slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+                let intercept = (sumY - slope * sumX) / n;
+
+                // Draw fitted linear line extending across frequency range starting from f=0
+                ctx.strokeStyle = '#818cf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                let startCoords = getCanvasCoords(0.0, slope * 0.0 + intercept);
+                let endCoords = getCanvasCoords(9.0, slope * 9.0 + intercept);
+                
+                ctx.moveTo(startCoords.x, startCoords.y);
+                ctx.lineTo(endCoords.x, endCoords.y);
+                ctx.stroke();
+            }
+
+            // Plot all captured individual data coordinates
+            planckLab.points.forEach(p => {
+                let coords = getCanvasCoords(p.f, p.vs); // Plot stopping potential (Vs)
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 6;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(coords.x, coords.y, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0; // reset
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            });
+        }
+
+        function drawPlanckLabSimulation(canvas, ctx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const midY = canvas.height / 2;
+            const cathodeX = 80;
+            const anodeX = canvas.width - 80;
+
+            // Draw Vacuum tube chamber housing
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.4)';
+            ctx.beginPath();
+            ctx.arc(cathodeX + 20, midY, 45, Math.PI/2, -Math.PI/2);
+            ctx.lineTo(anodeX - 20, midY - 45);
+            ctx.arc(anodeX - 20, midY, 45, -Math.PI/2, Math.PI/2);
+            ctx.lineTo(cathodeX + 20, midY + 45);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Draw metal electrodes
+            ctx.fillStyle = '#64748b'; // Cathode
+            ctx.fillRect(cathodeX, midY - 30, 8, 60);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.strokeRect(cathodeX, midY - 30, 8, 60);
+
+            ctx.fillStyle = '#94a3b8'; // Anode wire target
+            ctx.fillRect(anodeX - 4, midY - 20, 4, 40);
+
+            // Draw laser emitter gun
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(10, midY - 10, 30, 20);
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(40, midY - 6, 8, 12);
+
+            // Fire laser light beam
+            const color = getWavelengthColor(planckLab.laserWavelength);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(48, midY);
+            ctx.lineTo(cathodeX, midY);
+            ctx.stroke();
+
+            // Glow overlay around cathode impact zone
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(cathodeX, midY, 6, 0, Math.PI*2);
+            ctx.fill();
+            ctx.shadowBlur = 0; // reset
+
+            // Calculate electron behavior
+            const metalData = planckLab.metals[planckLab.metal];
+            const lambda = planckLab.laserWavelength * 1e-9;
+            const f_light = c_light / lambda; // Hz
+            const photon_E_eV = (h_Planck * f_light) / e_charge; // eV
+            const max_ke = photon_E_eV - metalData.phi;
+
+            // Voltmeter reading display text
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '8px monospace';
+            ctx.fillText(`Retarding Potential: -${planckLab.sweepVal.toFixed(2)} V`, canvas.width / 2 - 60, canvas.height - 10);
+
+            if (max_ke > 0) {
+                // Determine if voltage successfully repels electrons
+                const speed = Math.sqrt((2 * max_ke * e_charge) / m_e) / 1e6 * 2;
+                
+                // Active particle generation if reverse voltage isn't blocking them
+                if (Math.random() < 0.25 && planckLab.sweepVal < max_ke) {
+                    planckLab.electrons.push({
+                        x: cathodeX + 8,
+                        y: midY + (Math.random() - 0.5) * 40,
+                        vx: speed * (0.5 + Math.random() * 0.5),
+                        vy: (Math.random() - 0.5) * 0.4,
+                        active: true
+                    });
+                }
+            }
+
+            // Loop and draw electron trajectories
+            planckLab.electrons.forEach(e => {
+                // Stopping deceleration force proportional to the dynamic sweeping voltmeter value
+                const forceDecel = planckLab.sweepVal * 0.15;
+                e.vx -= forceDecel;
+
+                e.x += e.vx;
+                e.y += e.vy;
+
+                // Stop active paths at barriers
+                if (e.x >= anodeX - 4 || e.x <= cathodeX + 8) {
+                    e.active = false;
+                }
+
+                ctx.fillStyle = '#0ea5e9';
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, 2.5, 0, Math.PI*2);
+                ctx.fill();
+            });
+
+            planckLab.electrons = planckLab.electrons.filter(e => e.active);
+        }
+
+        function checkChallenge(id) {
+            const val = document.getElementById(`math-chal${id}`).value.trim();
+            const feedback = document.getElementById(`math-feedback-${id}`);
+            const target = solutions[id];
+
+            if (val === '') {
+                feedback.innerHTML = "Please enter an answer.";
+                feedback.className = "text-xs font-semibold p-3 rounded-lg bg-rose-950/40 border border-rose-900 text-rose-300 mt-2";
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            let correct = false;
+            if (id === 1) {
+                // Precision tolerance check for scientific notation values
+                const parsedVal = parseFloat(val.toLowerCase().replace('x10^', 'e'));
+                const parsedTarget = 1.34e-19;
+                correct = (Math.abs(parsedVal - parsedTarget) / parsedTarget < 0.05);
+            } else if (id === 2) {
+                const parsedVal = parseFloat(val.toLowerCase().replace('x10^', 'e'));
+                const parsedTarget = 1.52e-14;
+                correct = (Math.abs(parsedVal - parsedTarget) / parsedTarget * 100 < 6); // tolerance within 6%
+            } else if (id === 3) {
+                const parsedVal = parseFloat(val.toLowerCase().replace('x10^', 'e'));
+                const parsedTarget = 5.13e14;
+                correct = (Math.abs(parsedVal - parsedTarget) / parsedTarget < 0.04);
+            } else if (id === 4) {
+                const parsedVal = parseFloat(val);
+                const parsedTarget = 0.84;
+                correct = (Math.abs(parsedVal - parsedTarget) < 0.05);
+            }
+
+            if (correct) {
+                feedback.innerHTML = `✓ Correct! Your mathematical physics sequence is fully exact. <br><span class="block mt-2 opacity-95 text-[11px] font-sans"><b>Detailed Solution:</b> ${target.solution}</span>`;
+                feedback.className = "text-xs font-semibold p-3 rounded-lg bg-emerald-950/40 border border-emerald-900 text-emerald-300 mt-2 leading-relaxed";
+            } else {
+                feedback.innerHTML = `✗ Incorrect. Check your units or conversion variables. <br><span class="block mt-2 opacity-95 text-[11px] font-sans text-rose-200"><b>Detailed Solution:</b> ${target.solution}</span>`;
+                feedback.className = "text-xs font-semibold p-3 rounded-lg bg-rose-950/40 border border-rose-900 text-rose-300 mt-2 leading-relaxed";
+            }
+            feedback.classList.remove('hidden');
+            if (window.MathJax) {
+                MathJax.typesetPromise([feedback]);
+            }
+        }
+
+        // MCQ validation grading
+        function gradeMCQ(questionId, optionSelected, buttonElement) {
+            const correctOpt = mcqAnswers[questionId];
+            const explanation = mcqExplanations[questionId];
+            const feedbackEl = document.getElementById(`mcq-feedback-${questionId}`);
+
+            const options = document.querySelectorAll(`.quiz-opt-${questionId}`);
+            options.forEach(opt => {
+                opt.classList.remove('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200', 'bg-rose-950/60', 'border-rose-500', 'text-rose-200');
+                opt.classList.add('bg-slate-950', 'border-indigo-950', 'text-slate-300');
+            });
+
+            if (optionSelected === correctOpt) {
+                buttonElement.classList.remove('bg-slate-950', 'border-indigo-950', 'text-slate-300');
+                buttonElement.classList.add('bg-emerald-950/60', 'border-emerald-500', 'text-emerald-200');
+                feedbackEl.innerHTML = `<span class="text-emerald-400 font-bold">✓ Correct!</span> ${explanation}`;
+                feedbackEl.className = "mt-3 text-xs p-3 rounded-lg bg-emerald-950/30 border border-emerald-900/60 text-emerald-300";
+            } else {
+                buttonElement.classList.remove('bg-slate-950', 'border-indigo-950', 'text-slate-300');
+                buttonElement.classList.add('bg-rose-950/60', 'border-rose-500', 'text-rose-200');
+                feedbackEl.innerHTML = `<span class="text-rose-400 font-bold">✗ Incorrect.</span> Consider the photon threshold requirements or intensity criteria again.`;
+                feedbackEl.className = "mt-3 text-xs p-3 rounded-lg bg-rose-950/30 border border-rose-900/60 text-rose-300";
+            }
+        }
+
+        // Toggle Worked Example Show/Hide
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            const arrow = document.getElementById('arrow-' + id.split('-')[1]);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                if (arrow) arrow.classList.add('rotate-180');
+                if (window.MathJax) {
+                    MathJax.typesetPromise([el]);
+                }
+            } else {
+                el.classList.add('hidden');
+                if (arrow) arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // Resize all canvas panels cleanly to protect responsive rendering loops
+        function resizeAllCanvases() {
+            const canvases = ['canvas-blackbody', 'canvas-photocell', 'canvas-planck-fit', 'canvas-planck-lab'];
+            canvases.forEach(id => {
+                const canvas = document.getElementById(id);
+                if (canvas && canvas.parentElement) {
+                    canvas.width = canvas.parentElement.clientWidth;
+                    canvas.height = canvas.parentElement.clientHeight;
+                }
+            });
+            drawBlackbodyCurve();
+            drawPlanckFittingGraph();
+        }
+
+        // Window onload loader logic
+        window.onload = function() {
+            const canvasPhotocell = document.getElementById('canvas-photocell');
+            const ctxPhotocell = canvasPhotocell ? canvasPhotocell.getContext('2d') : null;
+
+            const canvasPlanckLab = document.getElementById('canvas-planck-lab');
+            const ctxPlanckLab = canvasPlanckLab ? canvasPlanckLab.getContext('2d') : null;
+
+            resizeAllCanvases();
+            window.addEventListener('resize', resizeAllCanvases);
+
+            // Initialize Sandbox properties
+            updatePhototubeParams();
+            updateElectroscope();
+            setLabLaser(450); // Set default starting laser
+
+            // Main Animation frame loop
+            function mainLoop() {
+                animateElectroscope();
+                if (canvasPhotocell && ctxPhotocell) drawPhototube(canvasPhotocell, ctxPhotocell);
+                if (canvasPlanckLab && ctxPlanckLab) drawPlanckLabSimulation(canvasPlanckLab, ctxPlanckLab);
+                requestAnimationFrame(mainLoop);
+            }
+            mainLoop();
+        };
+    </script>
+</body>
+</html>
